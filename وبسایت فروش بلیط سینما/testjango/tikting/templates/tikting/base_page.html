@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% block title %}{% endblock %}
+    </title>
+    <link rel="stylesheet" type="text/css" href="{% static "tikting/css/bootstrap.css" %}">
+    <link rel="stylesheet" type="text/css" href="{% static "tikting/css/fontawesome.css" %}">
+    <link rel="stylesheet" type="text/css" href="{% static "tikting/css/main.css" %}">
+    <link rel="shortcut icon" href="{% static "tikting/images/qrcode.png" %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body dir="rtl">
+    <div class="container" id="container">
+        <div class="row align-items-center" id="header">
+            <div class="col text-center"><h2><a class=" alert alert-heading" href="{% url "tikting:home" %}">
+                سامانه فروش بلیط سینما</a></h2>
+            </div>
+        </div>
+        <div class="row align-items-center" id="toolbar">
+            <div class="col-6">
+                <h4>
+                  {% block toolbar %}{% endblock %}
+                </h4>
+            </div>
+            <div class="col-6 text-left">
+               {% block buttons %}
+                   <a class="btn btn-warning py-1 px-2" href="{% url "tikting:home" %}">
+                   <i class="fas fa-home"></i>
+                    خانه
+               </a>
+                   <a class="btn btn-light py-1 px-2" href="{% url "tikting:movies" %}">
+                   <i class="fas fa-film"></i>
+                   فیلم ها
+               </a>
+                <a class="btn btn-light py-1 px-2" href="{% url "tikting:cinemas" %}">
+                   <i class="fas fa-building"></i>
+                    سینماها
+               </a>
+
+                <a class="btn btn-success py-1 px-2" href="{% url "tikting:showtimes" %}">
+                   <i class="fas fa-ticket-alt"></i>
+                    خریدبلیت
+               </a>
+                   {% if user.is_authenticated %}
+                       <div class="dropdown">
+                        <a class="btn btn-primary dropdown-toggle py-1 px-2" id="user-button" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i>
+                            {{ user.get_full_name }}
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="user-button">
+                            <a class="dropdown-item" href="{% url "accounts:profile" %}">
+                                <i class="far fa-address-card"></i>
+                                نمای کاربری
+                            </a>
+
+                            <span class="dropdown-item-text">
+                                <i class="fas fa-coins"></i>
+                                اعتبار:
+                                {{ user.profile.balance }}
+                                تومان
+                            </span>
+                            <a class="dropdown-item" href="{% url "tikting:ticket_list" %}">
+                                <i class="far fa-address-card"></i>
+                                بلیت های من
+                            </a>
+                            <a class="dropdown-item" href="{% url "accounts:payment_list" %}">
+                                <i class="fas fa-receipt"></i>
+                                پرداخت‌های من
+                            </a>
+                            <li><hr class="dropdown-divider"></li>
+                            <a class="dropdown-item" href="{% url "accounts:logout" %}">
+                                <i class="fas fa-sign-out-alt"></i>
+
+                                خروج
+                            </a>
+                        </div>
+                       </div>
+                   {% else %}
+                       <a class="btn btn-primary py-1 px-2 me-3" href="{% url "accounts:login" %}">
+                       <i class="fas fa-sign-in-alt"></i>
+                            ورود
+                       </a>
+                   {% endif %}
+               {% endblock %}
+            </div>
+        </div>
+        {% block main_content %}{% endblock %}
+        <div class="row align-content-center" id="footer">
+            <div class="col text-center">
+                 <span>
+                         مارو در شبکه های اجتماعی دنبال کنید
+                     <a class="social-media-icon" href="#">
+                         <i class="fab fa-facebook"></i>
+                     </a>
+                         <a class="social-media-icon" href="#">
+                         <i class="fab fa-instagram"></i>
+                     </a>
+                 </span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="{% static "tikting/js/jQuery-v3.7.1.min.js" %}"></script>
+    <script src="{% static "tikting/js/bootstrap.bundle.js" %}"></script>
+    <script src="{% static "tikting/js/fontawesome.js" %}"></script>
+    <script src="{% static "tikting/js/main.js" %}"></script>
+</body>
+</html>

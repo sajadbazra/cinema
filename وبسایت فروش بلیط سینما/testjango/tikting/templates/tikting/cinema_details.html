@@ -1,0 +1,58 @@
+{% extends "tikting/base_page.html" %}
+{% block title %}
+{{ cinema.name }}
+{% endblock %}
+
+{% block toolbar %}
+{{ cinema.name }}
+
+{% endblock %}
+
+
+
+{% block main_content %}
+<div class="row py-3">
+    <div class="col-8 item-details">
+        <div class="row px-3">
+            <div class="col-3">
+                <small class="text-muted">
+                    شهر:
+                </small>
+            </div>
+            <div class="col-9">
+                {{ cinema.city }}
+            </div>
+            <div class="w-100 my-1"></div>
+            <div class="col-3">
+                <small class="text-muted">
+                    ظرفیت سینما:
+                </small>
+            </div>
+            <div class="col-9">
+                {{ cinema.capacity }}
+                نفر
+            </div>
+            <div class="col-3">
+                <small class="text-muted">
+                    تلفن:
+                </small>
+            </div>
+            <div class="col-9">
+                {{ cinema.phone }}
+            </div>
+            <div class="col-3">
+                <small class="text-muted">
+                    آدرس:
+                </small>
+            </div>
+            <div class="col-9">
+                {{ cinema.address }}
+            </div>
+        </div>
+    </div>
+<div class="col-4 text-center">
+    <img class="item-image" src="{{ cinema.image.url }}" alt="{{ cinema.name }}">
+</div>
+</div>
+
+{% endblock %}

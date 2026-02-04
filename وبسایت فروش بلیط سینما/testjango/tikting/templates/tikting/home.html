@@ -1,0 +1,62 @@
+{% extends "tikting/base_page.html" %}
+{% load static %}
+{% block title %}
+سامانه فروش بلیت سینما
+{% endblock %}
+
+{% block toolbar %}
+    صفحه نخست
+{% endblock %}
+
+{% block main_content %}
+<div class="row">
+    <div class="col py-3">
+
+        <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a href="https://websajad.ir/movies/details/6/"><img src="{% static 'tikting/images/1.jpg' %}" class="d-block w-100" alt="کت چرمی"></a>
+            </div>
+
+          </div>
+        </div>
+        <br>
+        {% if movies %}
+            <div class="text-center"><h5>اخرین فیلم های اکران شده</h5></div>
+            <div class="text-center">
+
+                {% for movie in movies %}
+                            <a href="{% url "tikting:movies_details" movie_id=movie.id %}">
+                                <img class="item-image" src="{{ movie.poster.url }}" alt="{{ movie.name }}">
+                            </a>
+
+                    {% if movie_coumt %}
+                        {{ break }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                متاسفاته فیلمی موجود برای فروش نیست
+            </div>
+        {% endif %}
+
+        <br><br>
+        <div class="alert alert-secondary">
+                <div class="content">
+						<h2>درباره ما</h2>
+						<p>با توجه به نیاز استان قم به ساخت و طراحی سامانه بلیط فروش سینما در ایام مختلف گروه طراحی و توسعه فرداد این سامانه رو به صورت خود جوشانه طراحی کرده و در درون استان قم راه اندازی کرده.</p>
+
+						<p>امید واریم که روزی این سامانه برای جشواره فجر و جشواره های درگیر کشوری مورد نیاز واقع بشود. گروه طراحی و توسعه فرداد</p>
+					</div>
+            </div>
+        <div class="alert alert-success">
+                <div class="content">
+                    <h2>ارتباط باما</h2>
+                    <p>شماره تماس: 09196110233</p>
+                    <p>ایمیل : sajad13101310[a]gmail.com</p>
+                </div>
+            </div>
+    </div>
+</div>
+{% endblock %}

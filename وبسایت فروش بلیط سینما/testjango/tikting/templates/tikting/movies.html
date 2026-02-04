@@ -1,0 +1,35 @@
+{% extends "tikting/base_page.html" %}
+
+{% block title %}
+فهرست فیلم ها
+{% endblock %}
+
+{% block toolbar %}
+فهرست فیلم ها(test)
+{% endblock %}
+
+
+{% block main_content %}
+<div class="row">
+    <div class="col py-3">
+        {% if movies %}
+            <ul class="item-list">
+                {% for movie in movies %}
+                    <li><a href="{% url "tikting:movies_details" movie_id=movie.id %}">
+                        <i class="fas fa-film"></i>
+                        {{ movie }}
+                        <small class="text-muted">
+                            ({{ movie.director }})
+                        </small>
+                    </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-danger">
+                متاسفاته فیلمی موجود برای فروش نیست
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

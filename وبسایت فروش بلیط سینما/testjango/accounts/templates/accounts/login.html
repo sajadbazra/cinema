@@ -1,0 +1,37 @@
+{% extends "accounts/base_page.html" %}
+
+{% block title %}
+    ورود کاربران
+{% endblock %}
+
+{% block toolbar %}
+    <i class="fas fa-user"></i>
+    ورودکاربران
+{% endblock %}
+
+{% block main_content %}
+    <form action="" method="post" class="login-form">
+        {% csrf_token %}
+        {% if error %}
+            <div class="alert alert-danger">
+                 {{ error }}
+            </div>
+        {% endif %}
+        <div class="form-group row">
+            <label class="col-3">نام کاربری:</label>
+            <input class="col-9 form-control" type="text" name="username" placeholder ="Username" value="{{ username }}">
+        </div>
+        <div class="form-group row">
+            <label class="col-3">گذرواژه</label>
+            <input class="col-9 form-control" type="password" name="password" placeholder ="password">
+        </div>
+        <div class="form-group row justify-content-center">
+            <div class="col-4">
+                <br/><button type="submit" class="btn btn-success w-100">ورود</button>
+            </div>
+            <div class="col-4">
+                <br/><a href="{% url "accounts:signup" %}" class="btn btn-success w-100">ثبت نام</a>
+            </div>
+        </div>
+    </form>
+{% endblock %}

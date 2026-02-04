@@ -1,0 +1,33 @@
+{% extends "tikting/base_page.html" %}
+{% block title %}
+فهرست سینماها
+{% endblock %}
+
+{% block toolbar %}
+فهرست سینماها
+{% endblock %}
+
+
+{% block main_content %}
+<div class="row">
+    <div class="col py-3">
+        {% if cinemas %}
+            <ul class="item-list">
+                {% for cinema in cinemas %}
+                    <li><a href="{% url "tikting:cinemas_details" cinema_id=cinema.id %}">
+                        <i class="fas fa-film"></i>
+                        {{ cinema }}
+                        <small class="text-muted">
+                            ({{ cinema.city }})
+                        </small>
+                    </a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-danger">
+                متاسفانه سینمایی وجود ندارد
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
